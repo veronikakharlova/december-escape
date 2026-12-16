@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b33">
+<title>Побег из декабря. Мы не ищем лёгких путей</title>
+</head><body>
+<main id="game"></main>
+<dialog aria-labelledby="reset-title">
+<h2 id="reset-title">Начать заново?</h2>
+<p>Сюжет начнётся с начала с энергией 10%. Сюжетные достижения, открытые воспоминания и прогресс испытаний сбросятся. Данные и доступ к «52 повода жить» сохранятся.</p>
+<form method="dialog"><button value="cancel" autofocus>Отмена</button><button class="gold" value="reset">Начать заново</button></form>
+<button type="button" class="link" id="full-reset">Полный сброс тестовых данных</button>
+</dialog>
+<dialog id="erase" aria-labelledby="erase-title">
+<h2 id="erase-title">Вернуть игру к первому запуску?</h2>
+<p>В этом браузере удалятся сюжетное сохранение и все данные «52 повода жить», включая свои задания, фотографии и заметки. Раздел снова закроется. Отменить удаление нельзя.</p>
+<form method="dialog"><button value="cancel" autofocus>Отмена</button><button value="erase">Удалить все данные игры</button></form>
+</dialog>
+<div id="warning" role="status"></div>
+<script type="module" src="/src/main.ts"></script></body></html>

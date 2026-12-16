@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "title": "52 повода жить",
+  "subtitle": "Вместе. Без поиска лёгких путей.",
+  "categories": [
+    {
+      "id": "small-joys",
+      "title": "Маленькие радости большой жизни"
+    },
+    {
+      "id": "our-life",
+      "title": "Строим нашу жизнь"
+    },
+    {
+      "id": "sport",
+      "title": "Спорт и добровольные страдания"
+    },
+    {
+      "id": "creative",
+      "title": "Творческие эксперименты"
+    },
+    {
+      "id": "food",
+      "title": "Гастрономические приключения"
+    },
+    {
+      "id": "travel",
+      "title": "Дороги, города и свобода"
+    },
+    {
+      "id": "wild",
+      "title": "Что мы вообще сейчас делаем?!"
+    }
+  ],
+  "adventures": [
+    {
+      "id": "adventure-01",
+      "categoryId": "small-joys",
+      "title": "Обнимательный перерыв",
+      "description": "Обниматься целую минуту. Не разговаривать, не смотреть в телефон.",
+      "duration": "1 минута",
+      "moods": [
+        "low"
+      ]
+    },
+    {
+      "id": "adventure-02",
+      "categoryId": "small-joys",
+      "title": "Поцелуй вне расписания",
+      "description": "Поцеловать друг друга в самый неожиданный момент дня.",
+      "duration": "1 минута",
+      "moods": [
+        "low"
+      ]
+    },
+    {
+      "id": "adventure-03",
+      "categoryId": "small-joys",
+      "title": "После работы не домой",
+      "description": "Отправиться в кафе или ресторан, в котором вы ещё не были.",
+      "duration": "1–2 часа",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-04",
+      "categoryId": "small-joys",
+      "title": "Троицкая экспедиция",
+      "description": "Найти новое интересное место недалеко от дома.",
+      "duration": "1–2 часа",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-05",
+      "categoryId": "small-joys",
+      "title": "Лес вместо суеты",
+      "description": "Взять термос и отправиться гулять в Троицкий лес.",
+      "duration": "1–2 часа",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-06",
+      "categoryId": "small-joys",
+      "title": "Сегодня кино",
+      "description": "Вместе выбрать фильм, приготовить вкусности и устроить домашний кинотеатр.",
+      "duration": "Вечер",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-07",
+      "categoryId": "small-joys",
+      "title": "Родные люди",
+      "description": "Съездить в Протвино и навестить родителей.",
+      "duration": "Выходной",
+      "moods": [
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-08",
+      "categoryId": "small-joys",
+      "title": "Друзья без повода",
+      "description": "Организовать встречу с друзьями, которых давно не видели.",
+      "duration": "Вечер",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-09",
+      "categoryId": "our-life",
+      "title": "Шкаф мечты",
+      "description": "Вместе выбрать шкаф в среднюю комнату. Устроить полноценный мебельный кастинг.",
+      "duration": "2 часа",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-10",
+      "categoryId": "our-life",
+      "title": "Одна песня на двоих",
+      "description": "Собрать плейлист из песен, которые напоминают нам друг о друге.",
+      "duration": "Вечер",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-11",
+      "categoryId": "our-life",
+      "title": "Вечерний брейншторм",
+      "description": "Открыть блокнот и поговорить о том, какой вы хотите видеть свою жизнь через пять лет.",
+      "duration": "1 час",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-12",
+      "categoryId": "our-life",
+      "title": "Хочу. Мечтаю. Сделаю.",
+      "description": "Написать по отдельности списки желаний на следующий год, а затем сравнить их.",
+      "duration": "1 час",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-13",
+      "categoryId": "our-life",
+      "title": "Письмо из прошлого",
+      "description": "Написать письма друг другу и запечатать до следующего дня рождения.",
+      "duration": "30 минут",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-14",
+      "categoryId": "our-life",
+      "title": "Перестановка века",
+      "description": "Вместе преобразить один уголок квартиры, не покупая ничего нового.",
+      "duration": "2 часа",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-15",
+      "categoryId": "our-life",
+      "title": "Большое путешествие",
+      "description": "Выбрать направление двухнедельного путешествия, продумать маршрут и отметить места мечты.",
+      "duration": "Вечер",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-16",
+      "categoryId": "our-life",
+      "title": "Один день нашей будущей жизни",
+      "description": "Каждый описывает свой идеальный обычный день через десять лет. Найти то, что хочется воплотить уже сейчас.",
+      "duration": "1 час",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-17",
+      "categoryId": "sport",
+      "title": "Лёд на двоих",
+      "description": "Отправиться на каток и попробовать вместе освоить новый элемент.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-18",
+      "categoryId": "sport",
+      "title": "Мещерская лыжная экспедиция",
+      "description": "Отправиться на лыжах в Мещерский лес, взять чай и устроить зимний пикник.",
+      "duration": "Полдня",
+      "moods": [
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-19",
+      "categoryId": "sport",
+      "title": "Всего сорок километров",
+      "description": "Самостоятельно выбрать велосипедный маршрут на 40 км по Москве или Подмосковью.",
+      "duration": "Полдня",
+      "moods": [
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-20",
+      "categoryId": "sport",
+      "title": "Вертикальные отношения",
+      "description": "Попробовать скалолазание на скалодроме со страховкой.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-21",
+      "categoryId": "sport",
+      "title": "Спортивное неизвестное",
+      "description": "Зарегистрироваться на соревнование по виду спорта, который вы ещё не пробовали, с подходящим уровнем сложности.",
+      "duration": "Выходной",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-22",
+      "categoryId": "sport",
+      "title": "Семейный триатлон",
+      "description": "Придумать три собственные спортивные дисциплины и провести домашний чемпионат.",
+      "duration": "Полдня",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-23",
+      "categoryId": "sport",
+      "title": "Дуэль века",
+      "description": "Попробовать фехтование на занятии с тренером.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-24",
+      "categoryId": "sport",
+      "title": "Ледяная стратегия",
+      "description": "Научиться играть в кёрлинг.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-25",
+      "categoryId": "sport",
+      "title": "Куда ведёт компас",
+      "description": "Попробовать спортивное ориентирование или поиск контрольных точек.",
+      "duration": "Полдня",
+      "moods": [
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-26",
+      "categoryId": "sport",
+      "title": "Велосипедный художник",
+      "description": "Составить и проехать веломаршрут, который нарисует на GPS-карте необычную фигуру.",
+      "duration": "Полдня",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-27",
+      "categoryId": "creative",
+      "title": "Кружки с характером",
+      "description": "Сходить на гончарный мастер-класс и сделать кружки друг для друга.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-28",
+      "categoryId": "creative",
+      "title": "Парфюмерная лаборатория",
+      "description": "Создать друг для друга аромат на мастер-классе.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-29",
+      "categoryId": "creative",
+      "title": "Фотографы без фотографа",
+      "description": "Придумать концепцию фотосессии, подобрать образы, взять штатив и самостоятельно сделать серию кадров.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-30",
+      "categoryId": "creative",
+      "title": "Звёзды звукозаписи",
+      "description": "Записать совместную песню в музыкальной студии. Умение петь необязательно.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-31",
+      "categoryId": "creative",
+      "title": "Портретная катастрофа",
+      "description": "Нарисовать портреты друг друга, не показывая результат до конца.",
+      "duration": "40 минут",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-32",
+      "categoryId": "creative",
+      "title": "Театр абсурда",
+      "description": "Посетить мастер-класс по театральной импровизации.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-33",
+      "categoryId": "creative",
+      "title": "Наш первый фильм",
+      "description": "За один вечер придумать сценарий, снять и смонтировать короткометражный фильм.",
+      "duration": "Вечер",
+      "moods": [
+        "evening",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-34",
+      "categoryId": "creative",
+      "title": "Не только коньки",
+      "description": "Попробовать парный танец, например аргентинское танго.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-35",
+      "categoryId": "food",
+      "title": "Дело о пропавшем пироге",
+      "description": "Вместе испечь необычный пирог и придумать ему собственное название.",
+      "duration": "2 часа",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-36",
+      "categoryId": "food",
+      "title": "Ресторан в нашей квартире",
+      "description": "Приготовить красивый ужин, составить меню, одеться нарядно и устроить свидание дома.",
+      "duration": "Вечер",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-37",
+      "categoryId": "food",
+      "title": "Гастрономическая рулетка",
+      "description": "В магазине каждый выбирает по три ингредиента. Из них нужно приготовить одно блюдо.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-38",
+      "categoryId": "food",
+      "title": "Ужин вслепую",
+      "description": "С закрытыми глазами угадывать продукты и необычные сочетания вкусов.",
+      "duration": "30 минут",
+      "moods": [
+        "low",
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-39",
+      "categoryId": "food",
+      "title": "Вокруг света за ужин",
+      "description": "Приготовить блюдо страны, в которой вы ещё не были.",
+      "duration": "2 часа",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-40",
+      "categoryId": "food",
+      "title": "Бородинский эксперимент",
+      "description": "Попробовать самостоятельно воссоздать те самые пончики из Минска.",
+      "duration": "2 часа",
+      "moods": [
+        "evening"
+      ]
+    },
+    {
+      "id": "adventure-41",
+      "categoryId": "food",
+      "title": "Ресторанное путешествие",
+      "description": "Закуску съесть в одном заведении, основное блюдо — в другом, десерт — в третьем.",
+      "duration": "Вечер",
+      "moods": [
+        "evening",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-42",
+      "categoryId": "travel",
+      "title": "Золотое кольцо",
+      "description": "Выбрать ещё не посещённый город Золотого кольца и запланировать поездку на выходные.",
+      "duration": "Выходные",
+      "moods": [
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-43",
+      "categoryId": "travel",
+      "title": "Машина, музыка, неизвестность",
+      "description": "Выбрать направление и отправиться на машине в незнакомое место с безопасным маршрутом.",
+      "duration": "Полдня",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-44",
+      "categoryId": "travel",
+      "title": "Москва глазами туристов",
+      "description": "Посетить три места в Москве, где вы ещё никогда не были.",
+      "duration": "Выходной",
+      "moods": [
+        "weekend"
+      ]
+    },
+    {
+      "id": "adventure-45",
+      "categoryId": "travel",
+      "title": "Охотники за сокровищами",
+      "description": "Попробовать геокешинг и найти настоящий спрятанный тайник.",
+      "duration": "Полдня",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-46",
+      "categoryId": "travel",
+      "title": "Побег на рассвете",
+      "description": "Выехать из дома до восхода солнца и встретить рассвет с горячим кофе в красивом месте.",
+      "duration": "Утро",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-47",
+      "categoryId": "wild",
+      "title": "Свидание двух незнакомцев",
+      "description": "Придумать себе новые имена, профессии и биографии. Встретиться в кафе и познакомиться заново, не выходя из ролей.",
+      "duration": "Вечер",
+      "moods": [
+        "evening",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-48",
+      "categoryId": "wild",
+      "title": "День наоборот",
+      "description": "Каждый составляет половину программы дня для другого. Раскрывать задания можно только по очереди.",
+      "duration": "Выходной",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-49",
+      "categoryId": "wild",
+      "title": "Семейный кубок абсурда",
+      "description": "Устроить чемпионат по совершенно выдуманным дисциплинам: метание носков, скоростная упаковка рюкзака, бег с подушкой.",
+      "duration": "1 час",
+      "moods": [
+        "evening",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-50",
+      "categoryId": "wild",
+      "title": "На сцену!",
+      "description": "Попробовать открытый микрофон, выступление на творческом вечере или совместный номер. Формат выбрать по взаимному желанию.",
+      "duration": "Вечер",
+      "moods": [
+        "evening",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-51",
+      "categoryId": "wild",
+      "title": "Подземная экспедиция",
+      "description": "Отправиться на организованную экскурсию в пещеру или подземный комплекс с профессиональным гидом.",
+      "duration": "Выходной",
+      "moods": [
+        "weekend",
+        "wild"
+      ]
+    },
+    {
+      "id": "adventure-52",
+      "categoryId": "wild",
+      "title": "Секретные агенты",
+      "description": "Каждый получает бюджет и час времени, чтобы подготовить другому сюрприз и три загадки для его поиска.",
+      "duration": "2 часа",
+      "moods": [
+        "evening",
+        "wild"
+      ]
+    }
+  ],
+  "moodLabels": {
+    "low": "Мы два уставших тюленя",
+    "evening": "Есть свободный вечер",
+    "weekend": "Впереди целые выходные",
+    "wild": "Хотим чего-нибудь безумного",
+    "any": "Судьба, решай за нас"
+  },
+  "awards": [
+    {
+      "n": 1,
+      "title": "Начало новой главы"
+    },
+    {
+      "n": 5,
+      "title": "Жизнь вне расписания"
+    },
+    {
+      "n": 10,
+      "title": "Профессиональные искатели приключений"
+    },
+    {
+      "n": 26,
+      "title": "Половина пути. Ищем ещё одну гору"
+    },
+    {
+      "n": 52,
+      "title": "Легендарный дуэт"
+    }
+  ],
+  "finale": "52 приключения. 52 повода отложить дела. И ещё больше историй, которые теперь принадлежат только вам.\n\nПродолжение следует"
+}
