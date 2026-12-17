@@ -101,7 +101,25 @@ function win(result=''){
  state.phase='won';state.result=result;state.step=0
  unlock(l.photos);resume()
 }
-function start(){state={...fresh(),unlocked:state.unlocked};enter(0)}
+// Preview the intro without replacing the active save, even on pagehide.
+function start(){
+ reset()
+ function begin(){
+  state={...fresh(),unlocked:state.unlocked}
+  enter(1)
+ }
+ screen('split intro','<figure>'+picture('scenes/'+game.intro.image,'Встреча у стены')+'<canvas width="240" height="32" class="meet"></canvas></figure><div class="copy">'+back+game.intro.lines.map(para).join('')+gold(game.intro.action,begin)+'</div>')
+ const meet=main.querySelector('canvas')!
+ const origin=performance.now()
+ function greet(){
+  if(!meet.isConnected)return
+  const dt=matchMedia('(prefers-reduced-motion: reduce)').matches?1800:performance.now()-origin
+  paint(meet,'meet',Math.min(96,Math.round(dt/18)),0,dt>=1728?0:dt)
+  if(dt<1728)requestAnimationFrame(greet)
+ }
+ greet()
+}
+function hasStory(){return progress!==null&&progress.scene!=='intro'}
 const erase=document.querySelector<HTMLDialogElement>('#erase')!
 document.querySelector<HTMLButtonElement>('#full-reset')!.onclick=()=>{
  modal.close('cancel')
@@ -137,7 +155,7 @@ main.onclick=e=>{
  if(b.dataset.action!==undefined)return actions[+b.dataset.action]?.()
  switch(b.dataset.do){
  case 'menu':menu();break
- case 'start':if(progress){modal.returnValue='';modal.showModal()}else start();break
+ case 'start':if(hasStory()){modal.returnValue='';modal.showModal()}else start();break
  case 'gallery':collection();break
  case 'continue':resume();break
  }
@@ -159,7 +177,7 @@ function pause(){
  d.onclick=e=>{if((e.target as Element).tagName==='BUTTON'){pause();if(e.target===d.lastElementChild)menu()}}
  document.body.append(d);d.showModal()
 }
-window.addEventListener('pagehide',()=>{if(progress&&!erasing)persist()})
+window.addEventListener('pagehide',()=>{if(hasStory()&&!erasing&&!main.querySelector('.intro'))persist()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer&&!paused)pause()})
 function menu(){
  reset()
@@ -169,8 +187,8 @@ function menu(){
       <h1>${game.title}</h1>
       <p class="subtitle">${game.subtitle}</p>
       <nav>
-        ${progress?`<button class="gold" data-do="continue">${icon('play')}Продолжить</button>`:''}
-        <button class="${progress?'':'gold'}" data-do="start">${icon(progress?'star':'play')}${progress?'Начать приключение заново':'Начать приключение'}</button>
+        ${hasStory()?`<button class="gold" data-do="continue">${icon('play')}Продолжить</button>`:''}
+        <button class="${hasStory()?'':'gold'}" data-do="start">${icon(hasStory()?'star':'play')}${hasStory()?'Начать приключение заново':'Начать приключение'}</button>
         <button data-do="gallery">${icon('photo')}Наши воспоминания</button>
         ${state.unlocked?button("52 повода жить",journal):'<button disabled>52 повода жить</button><small>Откроется после финала</small>'}
         ${state.unlocked?button('Наше будущее',()=>requestFuture(()=>future(journal))):''}
@@ -299,7 +317,6 @@ function resume(){
  const inc=()=>{s.closed++;resume()}
  const finish=()=>win()
  if(i===19)return journal()
- if(i===0){screen('split intro','<figure>'+picture('scenes/'+game.intro.image,'Встреча у стены')+'<canvas width="240" height="32" class="meet"></canvas></figure><div class="copy">'+back+game.intro.lines.map(para).join('')+gold(game.intro.action,next)+'</div>');const meet=main.querySelector('canvas')!;const origin=performance.now();function greet(){if(!meet.isConnected)return;const dt=matchMedia('(prefers-reduced-motion: reduce)').matches?1800:performance.now()-origin;paint(meet,'meet',Math.min(96,Math.round(dt/18)),0,dt>=1728?0:dt);if(dt<1728)requestAnimationFrame(greet)}greet();return}
  const header='<header>'+back+button('Ⅱ Пауза',pause,'link')+'<div class="energy">'+icon('heart')+energy()+'%<meter max="100" value="'+energy()+'" aria-label="Энергия"></meter></div></header>'
  const skip=()=>{if(!s.skipped.includes(l.id))s.skipped.push(l.id);win('Задание пропущено')}
  function page(body:string,controls=i<16&&s.phase==='play'){

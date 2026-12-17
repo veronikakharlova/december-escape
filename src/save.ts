@@ -49,7 +49,8 @@ export function clearStory(){
 export function onStoryReset(refresh:()=>void){
  window.addEventListener('storage',e=>{
   if(e.storageArea!==localStorage||e.key!==key)return
-  if(e.newValue===null||e.newValue===JSON.stringify(fresh())||
-     e.newValue===JSON.stringify({...fresh(),unlocked:true}))refresh()
+  if(e.newValue===null)return refresh()
+  const next=JSON.parse(e.newValue)
+  if(next.scene==='work-escape'&&next.closed===0&&!next.completed?.length)refresh()
  })
 }
