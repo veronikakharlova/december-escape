@@ -116,6 +116,8 @@ erase.onclose=async()=>{
  try{
   await clearDiary()
   clearStory()
+  localStorage.removeItem(futureKey)
+  futureOpen=false
   state=fresh()
   progress=null
   menu()
@@ -141,7 +143,7 @@ main.onclick=e=>{
  }
 }
 window.onkeydown=e=>{
- if(erasing||erase.open||modal.open||/INPUT|TEXTAREA|SELECT/.test((e.target as Element).tagName))return
+ if(erasing||erase.open||secret.open||modal.open||/INPUT|TEXTAREA|SELECT/.test((e.target as Element).tagName))return
  if(paused)return
  if(e.key==='Escape'){menu();return}
  if(e.key.startsWith('Arrow')&&main.querySelector('.chapter,.viewer'))e.preventDefault()
@@ -171,7 +173,7 @@ function menu(){
         <button class="${progress?'':'gold'}" data-do="start">${icon(progress?'star':'play')}${progress?'Начать приключение заново':'Начать приключение'}</button>
         <button data-do="gallery">${icon('photo')}Наши воспоминания</button>
         ${state.unlocked?button("52 повода жить",journal):'<button disabled>52 повода жить</button><small>Откроется после финала</small>'}
-        ${state.unlocked?button('Наше будущее',()=>future(journal)):''}
+        ${state.unlocked?button('Наше будущее',()=>requestFuture(()=>future(journal))):''}
         ${button('Импорт сохранения',chooseBackup,'link')}
       </nav>
     </div>
@@ -248,6 +250,39 @@ function canvasTap(fn:(x:number,y:number)=>void){
  const y=(e.clientY-rect.top-field.clientTop)/field.clientHeight
  if(x>=0&&x<1&&y>=0&&y<1)fn(x*field.width,y*field.height)
  }
+}
+const futureKey='december-escape.future.v1'
+const secret=document.querySelector<HTMLDialogElement>('#secret')!
+const code=secret.querySelector('input')!
+const feedback=secret.querySelector('#secret-error')!
+let futureOpen=false
+try{futureOpen=localStorage.getItem(futureKey)==='1'}catch{/* Session only */}
+secret.querySelector<HTMLButtonElement>('.link')!.onclick=()=>secret.close()
+code.oninput=()=>{
+ code.value=code.value.replace(/[^0-9]/g,'')
+ feedback.textContent=''
+}
+function requestFuture(open:()=>void){
+ if(futureOpen)return open()
+ code.value=''
+ feedback.textContent=''
+ secret.querySelector('form')!.onsubmit=e=>{
+  e.preventDefault()
+  if(code.value!=='1712'){
+   feedback.textContent='Попробуй ещё раз'
+   code.value=''
+   code.focus()
+   return
+  }
+  futureOpen=true
+  try{localStorage.setItem(futureKey,'1')}catch{
+   document.querySelector('#warning')!.textContent='Код принят, но после перезагрузки его придётся ввести снова.'
+  }
+  code.value=''
+  secret.close()
+  open()
+ }
+ secret.showModal()
 }
 function future(done:()=>void){
  reset()
@@ -447,9 +482,9 @@ function resume(){
  animate(t=>draw('chest',n,0,t));return
  }
  if(i===18){
- if(n===2){
+ if(n===2||n===3&&!futureOpen){
  screen('stage center',para('Наше прошлое ты уже видел.<br>А хочешь заглянуть немного вперёд?')+
-   row(gold('Посмотреть наше будущее',()=>step()))+row(button('Пропустить → 52 повода жить',next,'link')))
+   row(gold('Посмотреть наше будущее',()=>requestFuture(()=>step(3))))+row(button('Пропустить → 52 повода жить',next,'link')))
  return
  }
  if(n===3)return future(next)

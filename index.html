@@ -18,5 +18,16 @@
 <p>В этом браузере удалятся сюжетное сохранение и все данные «52 повода жить», включая свои задания, фотографии и заметки. Раздел снова закроется. Отменить удаление нельзя.</p>
 <form method="dialog"><button value="cancel" autofocus>Отмена</button><button value="erase">Удалить все данные игры</button></form>
 </dialog>
+<dialog id="secret" aria-labelledby="secret-title">
+<h2 id="secret-title">Секретная глава</h2>
+<form>
+<label for="secret-code">Чтобы заглянуть в будущее, введи секретный код</label>
+<input id="secret-code" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" aria-describedby="secret-hint secret-error" autofocus>
+<small id="secret-hint">Сегодня особенный день</small>
+<span id="secret-error" role="alert"></span>
+<button class="gold" type="submit">Открыть</button>
+<button type="button" class="link">Отмена</button>
+</form>
+</dialog>
 <div id="warning" role="status"></div>
 <script type="module" src="/src/main.ts"></script></body></html>
