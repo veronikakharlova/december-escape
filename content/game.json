@@ -59,7 +59,7 @@
         "Может, хватит?",
         "Ещё один"
       ],
-      "photos": [],
+      "photos": [27],
       "messages": [
         "Один пончик точно не повредит",
         "Очень вкусно",
@@ -432,7 +432,6 @@
         23,
         24,
         26,
-        27,
         28,
         29,
         31
@@ -440,8 +439,8 @@
       "seconds": 10,
       "order": [
         29,
-        27,
         11,
+        27,
         26,
         12,
         23,
@@ -517,6 +516,7 @@
       "photos": []
     }
   ],
+  "future": "scenes/our-future.png",
   "memories": [
     "memories/home-selfie.png",
     "memories/toast.png",
@@ -545,7 +545,7 @@
     "memories/turquoise-facade.png",
     "memories/valley-view.png",
     "memories/underground-escalator.png",
-    "memories/wedding-guests.png",
+    "memories/minsk-square.png",
     "memories/forest-badminton.png",
     "memories/wedding-bouquet.png",
     "memories/winter-trail-start.png",

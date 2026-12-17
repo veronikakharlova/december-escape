@@ -20,6 +20,12 @@ const key='december-escape.v1'
 function warn(){
   document.querySelector('#warning')!.textContent='Сохранение недоступно. Прогресс может потеряться при перезагрузке.'
 }
+// The former slideshow-only slot now belongs to the Minsk chapter.
+export function withMinsk(s:Save):Save {
+  const id=data.levels.find(l=>l.id==='minsk')!.photos[0]
+  if(s.completed.includes('minsk')&&!s.opened.includes(id))s.opened.push(id)
+  return s
+}
 export function load():Save|null {
   try {
     const raw=localStorage.getItem(key)
@@ -28,7 +34,7 @@ export function load():Save|null {
     if(s.scene==="work")s.scene="work-escape"
     if(!s.opened){s.completed=s.completed.map((v:string)=>v==="work"?"work-escape":v);s.opened=[12];if(s.scene==="minsk"&&!s.completed.includes("work-escape"))s.completed.push("work-escape");if(s.closed===10&&s.scene==="work-escape")s.phase="won"}
     if(s.version===1 && (s.scene==='intro'||data.levels.some(l=>l.id===s.scene)) &&
-       Array.isArray(s.completed)&&Array.isArray(s.skipped)&&Number.isInteger(s.closed)&&s.closed>=0) return {...fresh(),...s}
+       Array.isArray(s.completed)&&Array.isArray(s.skipped)&&Number.isInteger(s.closed)&&s.closed>=0) return withMinsk({...fresh(),...s})
     warn()
   }catch{warn()}
   return null

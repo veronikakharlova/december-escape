@@ -5,7 +5,7 @@ import '@fontsource/pt-sans/latin.css'
 import './style.css'
 import game from '../content/game.json'
 import {icon,skyline} from './art'
-import {fresh,load,save,clearStory,onStoryReset} from './save'
+import {fresh,load,withMinsk,save,clearStory,onStoryReset} from './save'
 
 const images=import.meta.glob<string>('../assets/{memories,scenes}/*.png',{eager:true,query:'?url',import:'default'})
 function picture(path:string,alt:string){
@@ -35,8 +35,55 @@ function reset(){
 }
 export function screen(name:string,html:string){
  main.innerHTML='<section class="'+name+'" tabindex="-1">'+html+'</section>'
+ main.querySelectorAll<HTMLImageElement>('img:not([src^="data:"])').forEach(watchImage)
  main.querySelector('section')!.focus({preventScroll:true})
  window.scrollTo(0,0)
+}
+function watchImage(img:HTMLImageElement){
+ if(img.complete&&img.naturalWidth)return
+ const url=img.src
+ const card=img.closest('button')
+ const frame=document.createElement('span')
+ frame.className='image-loading'
+ const status=document.createElement('span')
+ status.setAttribute('role','status')
+ img.replaceWith(frame)
+ frame.append(img,status)
+ let timeout:number
+ function retry(e:MouseEvent){
+  e.stopPropagation()
+  loading()
+  // Bypass a failed cached response only on explicit retry.
+  const next=new URL(url)
+  next.searchParams.set('retry',String(Date.now()))
+  img.src=next.href
+ }
+ function offerRetry(message:string){
+  clearTimeout(timeout)
+  if(!frame.isConnected)return
+  status.textContent=message
+  // A gallery tile is already a button. Reuse it instead of nesting buttons.
+  const control=card??document.createElement('button')
+  const label=document.createElement('span')
+  label.textContent='Повторить загрузку'
+  control.onclick=retry
+  if(card)status.append(label)
+  else{control.append(label);status.append(control)}
+ }
+ function loading(){
+  if(card)card.onclick=null
+  status.textContent='Загрузка…'
+  timeout=window.setTimeout(()=>offerRetry('Загрузка затянулась'),12000)
+ }
+ img.onload=()=>{
+  clearTimeout(timeout)
+  if(card)card.onclick=null
+  img.onload=img.onerror=null
+  frame.replaceWith(img)
+ }
+ img.onerror=()=>offerRetry('Не удалось загрузить')
+ loading()
+ if(img.complete&&!img.naturalWidth)offerRetry('Не удалось загрузить')
 }
 function persist(){progress=state;save(state)}
 function unlock(ids:number[]){state.opened=[...new Set([...state.opened,...ids])]}
@@ -124,6 +171,7 @@ function menu(){
         <button class="${progress?'':'gold'}" data-do="start">${icon(progress?'star':'play')}${progress?'Начать приключение заново':'Начать приключение'}</button>
         <button data-do="gallery">${icon('photo')}Наши воспоминания</button>
         ${state.unlocked?button("52 повода жить",journal):'<button disabled>52 повода жить</button><small>Откроется после финала</small>'}
+        ${state.unlocked?button('Наше будущее',()=>future(journal)):''}
         ${button('Импорт сохранения',chooseBackup,'link')}
       </nav>
     </div>
@@ -160,7 +208,9 @@ function work(){const level=levels[1],target=level.target!
   fill()
   board.querySelector('button')?.focus({preventScroll:true})
 }
-const photo=(i:number)=>picture(game.memories[i],'Воспоминание '+(i+1))
+const minsk=levels.find(l=>l.id==='minsk')!.photos[0]
+const caption=(i:number)=>i===minsk?'<strong>Минск</strong><br>Весь город изгуляли. Пончиков съели больше, чем планировали':''
+const photo=(i:number)=>picture(game.memories[i],i===minsk?'Минск':'Воспоминание '+(i+1))
 const row=(s:string)=>'<div class="row">'+s+'</div>'
 const para=(s:string)=>'<p>'+s+'</p>'
 function collection(newer=false,at=-1){
@@ -177,7 +227,7 @@ function collection(newer=false,at=-1){
  if(at>=0){
  const move=(d:number)=>show((at+d+ids.length)%ids.length)
  keys=k=>{if(k==='ArrowLeft')move(-1);if(k==='ArrowRight')move(1)}
- screen('viewer',row(button('× Закрыть',()=>show(-1))+(at+1)+' / '+ids.length)+'<div>'+card(ids[at])+'</div>'+row(button('← Назад',()=>move(-1))+button('Вперёд →',()=>move(1))))
+ screen('viewer',row(button('× Закрыть',()=>show(-1))+(at+1)+' / '+ids.length)+'<div>'+card(ids[at])+(!newer&&caption(ids[at])?'<p class="memory-caption">'+caption(ids[at])+'</p>':'')+'</div>'+row(button('← Назад',()=>move(-1))+button('Вперёд →',()=>move(1))))
  let x=0,y=0
  main.querySelector('section')!.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
  main.querySelector('section')!.ontouchend=e=>{const d=x-e.changedTouches[0].clientX;if(Math.abs(d)>55&&Math.abs(d)>Math.abs(y-e.changedTouches[0].clientY))move(Math.sign(d))}
@@ -198,6 +248,13 @@ function canvasTap(fn:(x:number,y:number)=>void){
  const y=(e.clientY-rect.top-field.clientTop)/field.clientHeight
  if(x>=0&&x<1&&y>=0&&y<1)fn(x*field.width,y*field.height)
  }
+}
+function future(done:()=>void){
+ reset()
+ screen('split future',picture(game.future,'Женя и Вероника с малышом и котёнком у дома в горах')+
+   '<div class="copy"><h2>Однажды. В декабре.</h2>'+
+   para('Я не знаю, каким будет наше будущее.<br>Но мне очень хочется, чтобы оно было нашим')+
+   row(gold('Продолжение следует…',done))+'</div>')
 }
 function resume(){
  reset();persist()
@@ -228,7 +285,7 @@ function resume(){
  if(s.phase==='won'){
  const pic=(i===4?canvas:"")+(l.photos.length?photo(l.photos[n]):l.image?picture(l.image,l.title):canvas)
  const more=l.photos.length>1?row(button('←',()=>step((n+l.photos.length-1)%l.photos.length))+(n+1)+' / '+l.photos.length+button('→',()=>step((n+1)%l.photos.length))):''
- page('<div class="prize"><div>'+pic+more+'</div><div>'+icon('cup')+'<h3>'+l.achievement+'</h3>'+para(s.result||l.success)+(s.result&&s.result!=='Задание пропущено'?para(l.success):'')+(l.photos.length?para('Воспоминание добавлено в коллекцию'):'')+(l.question?'<details><summary>Вопрос на двоих</summary>'+para(l.question)+'</details>':'')+row(button('Повторить',again)+gold('Следующая глава →',next))+'</div></div>',false)
+ page('<div class="prize"><div>'+pic+more+(i===2?para(caption(minsk)):'')+'</div><div>'+icon('cup')+'<h3>'+l.achievement+'</h3>'+para(s.result||l.success)+(s.result&&s.result!=='Задание пропущено'?para(l.success):'')+(l.photos.length?para('Воспоминание добавлено в коллекцию'):'')+(l.question?'<details><summary>Вопрос на двоих</summary>'+para(l.question)+'</details>':'')+row(button('Повторить',again)+gold('Следующая глава →',next))+'</div></div>',false)
  if(main.querySelector('canvas'))draw(i===4?'snowend':i===2?'donut':i===3?'park':i===1?'night':'hill',210)
  return
  }
@@ -243,7 +300,7 @@ function resume(){
  if(i===2||i===3){
  const donut=i===2,end=donut?l.target!:l.stops!.length
  const stops=l.locations!
- const label=donut?'Сытость '+c*20+'% · '+c+' / 6':'Выборг · '+c+' / 3 · '+l.stops![Math.min(c,2)]
+ const label=donut?'Минск · Сытость '+c*20+'% · '+c+' / 6':'Выборг · '+c+' / 3 · '+l.stops![Math.min(c,2)]
  page((donut?speech(['Женя','Вероника','Женя']):'')+canvas+para(label)+(donut?meter(c*20,120):'')+para(donut?l.messages![c-1]||'Собери шесть пончиков':a[c-1]||'Пройди три точки парка')+row(c===end?gold('Завершить',finish):gold(donut?'Взять пончик':'К точке '+(c+1),move)))
  draw(donut?'donut':'park',stops[c],stops[c+1]||0)
  if(c<end){
@@ -378,7 +435,7 @@ function resume(){
  const previous=()=>{s.time=0;step(Math.max(0,n-1))}
  const end=order.length-1
  if(n<end){const preload=new Image();preload.src=images['../assets/'+game.memories[order[n+1]]]}
- page('<div class="film">'+photo(order[n])+'</div>'+para(a[Math.floor(n/7)])+row((n?button('← Назад',previous):'')+(n+1)+' / 35'+gold(n===end?'К сундуку':'Далее →',advance))+(n<end?row(button(s.long?'Автопоказ':'Остановить показ',()=>{s.long=!s.long;resume()}),)+row(button('К завершению истории',()=>step(end),'link')):''))
+ page('<div class="film">'+photo(order[n])+'</div>'+para(caption(order[n])||a[Math.floor(n/7)])+row((n?button('← Назад',previous):'')+(n+1)+' / 35'+gold(n===end?'К сундуку':'Далее →',advance))+(n<end?row(button(s.long?'Автопоказ':'Остановить показ',()=>{s.long=!s.long;resume()}),)+row(button('К завершению истории',()=>step(end),'link')):''))
  keys=k=>{if(k==='ArrowLeft')previous();if(k==='ArrowRight')advance()}
  if(!s.long&&n<end){animate(t=>{if(t>=l.seconds!*1000)advance()})}
  return
@@ -390,11 +447,17 @@ function resume(){
  animate(t=>draw('chest',n,0,t));return
  }
  if(i===18){
- page(picture(l.images![n],l.title)+para(a[0].split('\n\n').slice(n?3:0,n?undefined:3).join('\n\n'))+row(gold(n?a[1]:'Войти в домик',n?next:()=>step())))
+ if(n===2){
+ screen('stage center',para('Наше прошлое ты уже видел.<br>А хочешь заглянуть немного вперёд?')+
+   row(gold('Посмотреть наше будущее',()=>step()))+row(button('Пропустить → 52 повода жить',next,'link')))
+ return
+ }
+ if(n===3)return future(next)
+ page(picture(l.images![n],l.title)+para(a[0].split('\n\n').slice(n?3:0,n?undefined:3).join('\n\n'))+row(gold(n?a[1]:'Войти в домик',()=>step())))
  }
 }
 export function leave(){reset();menu()}
-export function restore(v:typeof state){state=v;persist();menu()}
+export function restore(v:typeof state){state=withMinsk(v);persist();menu()}
 export function snapshot(){return progress}
 export function clearView(){reset()}
 init().finally(menu)
